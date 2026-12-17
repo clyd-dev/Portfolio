@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Base
+   ============================================================ */
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-stone-50 font-sans text-stone-800 antialiased;
+  }
+
+  ::selection {
+    background-color: #99f6e4;
+    color: #134e4a;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0d9488;
+    outline-offset: 2px;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #fafaf9;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #d6d3d1;
+    border-radius: 99px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a8a29e;
+  }
+}
+
+/* ============================================================
+   Animations (preserved from the original site)
+   ============================================================ */
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@layer components {
+  .anim-left {
+    animation: fadeInLeft 0.7s ease forwards;
+  }
+
+  .anim-right {
+    animation: fadeInRight 0.7s ease 0.15s forwards;
+    opacity: 0;
+  }
+
+  .anim-up {
+    animation: fadeInUp 0.6s ease forwards;
+  }
+
+  /* Scroll-triggered fade-up */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Navbar glass */
+  .nav-glass {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* Desktop nav links */
+  .nav-link {
+    @apply relative whitespace-nowrap text-sm font-medium text-stone-600 transition-colors hover:text-brand-600;
+  }
+
+  .nav-link::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    margin-top: 2px;
+    background: #0d9488;
+    transition: width 0.3s ease;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    width: 100%;
+  }
+
+  .nav-link.active {
+    @apply text-brand-700;
+  }
+
+  /* Mobile nav links */
+  .mobile-link {
+    @apply block rounded-lg px-3 py-2.5 text-sm font-medium text-stone-600 transition-colors hover:bg-stone-100 hover:text-brand-700;
+  }
+
+  .mobile-link.active {
+    @apply bg-brand-50 text-brand-700;
+  }
+
+  /* Reusable section heading styles */
+  .section-eyebrow {
+    @apply text-sm font-semibold tracking-wide text-brand-600;
+  }
+
+  .section-title {
+    @apply mt-2 text-3xl font-bold tracking-tight text-stone-900 lg:text-4xl;
+  }
+
+  /* Form inputs */
+  .form-input {
+    @apply w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-stone-800 transition-all placeholder:text-stone-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-500/30;
+  }
+
+  .form-input.input-error {
+    @apply border-red-400 focus:border-red-400 focus:ring-red-200;
+  }
+
+  .form-error {
+    @apply mt-1.5 text-xs font-medium text-red-600;
+  }
+}
+
+/* ============================================================
+   Project modal
+   ============================================================ */
+dialog.project-modal[open] {
+  animation: modalIn 0.2s ease-out;
+}
+
+/* ============================================================
+   Reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .fade-up,
+  .anim-right {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

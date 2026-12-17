@@ -1,0 +1,19 @@
+{
+  "name": "fred-dev-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio of Frederick Navarro — BS Information Technology Student and OJT Applicant",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clyd-dev/Portfolio.git"
+  },
+  "author": "Frederick Navarro",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}
